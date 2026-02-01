@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fat Loss Diet Creator | Kerala Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Fat Loss Diet Creator</h1>
+            <p>Simple, science-based plans with Kerala meals.</p>
+        </header>
+
+        <main>
+            <form id="dietForm">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" required min="15" max="90" placeholder="Years">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" required>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="weight">Weight (kg)</label>
+                        <input type="number" id="weight" required min="30" max="200" placeholder="kg">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="height">Height (cm)</label>
+                        <input type="number" id="height" required min="100" max="250" placeholder="cm">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="activity">Activity Level</label>
+                        <select id="activity" required>
+                            <option value="1.2">Sedentary (Little to no exercise)</option>
+                            <option value="1.375">Lightly Active (1-3 days/week)</option>
+                            <option value="1.55">Moderately Active (3-5 days/week)</option>
+                            <option value="1.725">Very Active (6-7 days/week)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="preference">Food Preference</label>
+                        <select id="preference" required>
+                            <option value="non-veg">Non-Vegetarian</option>
+                            <option value="veg">Vegetarian</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group full-width">
+                        <label for="goal">Goal Speed</label>
+                        <select id="goal" required>
+                            <option value="250">Slow & Steady (0.25 kg/week)</option>
+                            <option value="500" selected>Normal (0.5 kg/week)</option>
+                            <option value="750">Aggressive (0.75 kg/week)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="button-container">
+                    <button type="submit" class="primary-btn">Generate My Plan</button>
+                </div>
+            </form>
+
+            <div id="resultSection" class="hidden">
+                <div class="result-header">
+                    <h2>Your Weekly Plan</h2>
+                    <div class="stats-cards">
+                        <div class="card">
+                            <span class="label">Daily Target</span>
+                            <span id="caloriesValue" class="value">-- kcal</span>
+                        </div>
+                        <div class="card">
+                            <span class="label">Water Intake</span>
+                            <span id="waterValue" class="value">-- L</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="weeklyPlan" class="weekly-plan">
+                    <!-- Days will be injected here -->
+                </div>
+
+                <div class="button-container">
+                    <button id="regenerateBtn" class="secondary-btn">Generate Again</button>
+                </div>
+
+                <p class="disclaimer">Note: This is a generated estimation. Consult a doctor before starting any strict
+                    diet.</p>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
